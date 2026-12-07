@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Task Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/tasks.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Employee Task Manager</h1>
+    <button class="primary" id="new-task" type="button">+ New task</button>
+  </header>
+  <section aria-label="Tasks">
+    <div class="toolbar">
+      <p aria-live="polite">Total tasks <strong id="total">—</strong></p>
+      <input id="search" type="search" aria-label="Search tasks" placeholder="Search by title or description">
+    </div>
+    <p id="list-error" class="error" role="alert" hidden></p>
+    <button id="retry" type="button" hidden>Retry</button>
+    <div class="row columns" aria-hidden="true"><span>Task</span><span>Status</span><span>Due date</span><span>Actions</span></div>
+    <ul id="tasks" aria-label="Task list"></ul>
+    <p id="empty" role="status">Loading tasks…</p>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <h2 id="editor-title">New task</h2>
+  <form id="task-form">
+    <label>Title <input name="title" required maxlength="120" autofocus></label>
+    <label>Description <textarea name="description" required maxlength="2000"></textarea></label>
+    <label>Due date <input name="due_date" type="date" max="9999-12-31" required></label>
+    <label>Status
+      <select name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+    </label>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" data-close>Cancel</button>
+      <button class="primary" type="submit">Save task</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-message">
+  <h2 id="delete-title">Delete task?</h2>
+  <p id="delete-message"></p>
+  <p id="delete-error" class="error" role="alert" hidden></p>
+  <div class="actions">
+    <button type="button" data-close autofocus>Cancel</button>
+    <button class="danger" id="confirm-delete" type="button">Delete task</button>
+  </div>
+</dialog>
+</body>
+</html>

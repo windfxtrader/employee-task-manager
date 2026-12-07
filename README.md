@@ -10,7 +10,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-On macOS or Linux, use `python3 -m venv .venv`, then use `.venv/bin/python` for the other two commands. The app starts with an empty task list and creates its database automatically. No seed or credentials are required.
+On macOS or Linux, use `python3 -m venv .venv`, then use `.venv/bin/python` for the other two commands. The app starts with an empty task list and creates its database automatically. No seed or credentials are required. Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a modern browser while the server is running.
 
 ### Verify a task survives a restart
 
@@ -53,6 +53,8 @@ None so far. Add only prompts actually sent that changed the result, with the re
 
 Run `python -m unittest -v` using the virtual environment interpreter. The API integration test passed on Python 3.12. It starts a real Flask process, creates a fictional task, stops and restarts the server, and checks that the same record is returned. It also checks search, unfiltered total count, status updates, deletion, and invalid input.
 
+Chromium checks passed at desktop and 375 px viewport widths. They covered create, edit through all three statuses, search by title and description, an empty search result with the overall total unchanged, canceling and confirming deletion, reloading after a server restart, and retrying after a server outage. Windows commands are provided above for you to verify locally before recording.
+
 ## Known issues
 
-Stage 1 exposes the API. The browser interface comes in Stage 2.
+The app is intended for a small local demonstration. It has no accounts or access controls, and the task list is loaded without pagination. Separate browser tabs refresh independently.

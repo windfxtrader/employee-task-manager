@@ -65,6 +65,10 @@ def create_app(database_path=None):
     def validation_error(error):
         return jsonify(error=str(error)), 400
 
+    @app.get("/")
+    def index():
+        return app.send_static_file("index.html")
+
     @app.get("/api/tasks")
     def list_tasks():
         query = request.args.get("q", "").strip().casefold()
